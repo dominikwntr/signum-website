@@ -1,7 +1,8 @@
 <section class="ak ak--contact" id="anfrage">
   <div class="ak__inner ak__contact">
     <div><p class="xlabel">Anfrage</p><h2 class="xs__title">Vorhaben anfragen</h2><p class="ak__lead">Beschreiben Sie kurz, was Sie planen. Wir melden uns mit einer ersten Einsch&#228;tzung und dem n&#228;chsten Schritt.</p><p class="ak__direct">Lieber direkt? <a href="mailto:info@signum-realestate.com?subject=Planungsanfrage">info@signum-realestate.com</a> oder <a href="tel:+4953131057760">+49 531 31057760</a></p></div>
-    <div><form id="planForm" class="sg-form fx fx--light" novalidate>
+    <div><form id="planForm" class="sg-form fx fx--light" data-webhook="https://hooks.zapier.com/hooks/catch/24642695/4rsn9lb/" data-quelle="Website Planungsanfrage" data-danke="planDanke" novalidate>
+<input type="hidden" name="formular" value="Planungsanfrage">
 <div class="fx__top"><span>Unverbindlich und kostenfrei</span><span class="fx__time">Dauer etwa 1 Minute</span></div>
 <div class="fx__prog" aria-hidden="true"><i></i></div>
 <fieldset class="fx__step" data-step="p_leistung" data-p="15"><legend class="fx__q"><span>Wobei k&#246;nnen wir Sie unterst&#252;tzen?</span></legend><div class="fx__opts fx__opts--2"><label class="fx__opt"><input type="radio" name="plan_leistung" value="Bauantrag und Genehmigung" data-next="p_objekt"><span>Bauantrag und Genehmigung</span></label><label class="fx__opt"><input type="radio" name="plan_leistung" value="Teilung und Abgeschlossenheit" data-next="p_objekt"><span>Teilung und Abgeschlossenheit</span></label><label class="fx__opt"><input type="radio" name="plan_leistung" value="Brandschutz" data-next="p_objekt"><span>Brandschutz</span></label><label class="fx__opt"><input type="radio" name="plan_leistung" value="Bestand und Machbarkeit" data-next="p_objekt"><span>Bestand und Machbarkeit</span></label><label class="fx__opt"><input type="radio" name="plan_leistung" value="Ausf&#252;hrung und Ausschreibung" data-next="p_objekt"><span>Ausf&#252;hrung und Ausschreibung</span></label><label class="fx__opt"><input type="radio" name="plan_leistung" value="Etwas anderes" data-next="p_objekt"><span>Etwas anderes</span></label></div><div class="fx__nav"></div></fieldset>
@@ -16,7 +17,7 @@
 </div>
 <div class="fx__nav"><button type="button" class="fx__back" data-back>Zur&#252;ck</button><button type="submit" class="btn btn--dark btn--lg fx__send">Anfrage senden</button></div></fieldset>
 </form>
-<div id="planDanke" class="fx-danke" hidden><p class="fx-danke__t">Entwurf: Formular noch nicht verbunden.</p><p>Auf der fertigen Seite geht die Anfrage an das Planungsteam. In diesem Entwurf wird nichts gesendet.</p></div></div>
+<div id="planDanke" class="fx-danke" hidden><p class="fx-danke__t">Vielen Dank f&#252;r Ihre Anfrage.</p><p>Ihre Angaben sind direkt bei unserem Planungsteam angekommen. Max Segler oder Thomas Rast melden sich pers&#246;nlich bei Ihnen.</p></div></div>
   </div>
 </section>
 <script>(function(){var f=document.getElementById('planForm');if(!f)return;var steps=[].slice.call(f.querySelectorAll('.fx__step')),by={},hist=[],cur=steps[0],bar=f.querySelector('.fx__prog i');steps.forEach(function(s){by[s.getAttribute('data-step')]=s;});
@@ -28,7 +29,7 @@ f.addEventListener('click',function(e){var ri=e.target.matches&&e.target.matches
 var b=e.target.closest('[data-back]');if(b){e.preventDefault();if(hist.length)show(hist.pop(),true);return;}
 var n=e.target.closest('[data-next-btn]');if(n){e.preventDefault();if(ok(cur))go(cur.getAttribute('data-default'));}});
 f.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target.tagName==='TEXTAREA')return;if(cur.getAttribute('data-step')!=='kontakt'){e.preventDefault();var n=cur.querySelector('[data-next-btn]');if(n)n.click();}});
-f.addEventListener('submit',function(e){e.preventDefault();if(!ok(cur))return;f.hidden=true;document.getElementById('planDanke').hidden=false;});})();</script>
+function put(n,v){var el=f.querySelector('input[name="'+n+'"]');if(!el){el=document.createElement('input');el.type='hidden';el.name=n;f.appendChild(el);}el.value=v||'';}f.addEventListener('submit',function(e){if(!ok(cur)||!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();return;}var a={};try{a=JSON.parse(localStorage.getItem('sg_attr')||'{}');}catch(x){}put('seite',location.href.split('#')[0]);put('einstiegsseite',a.einstieg);put('referrer',a.referrer);put('utm_source',a.utm_source);put('utm_medium',a.utm_medium);put('utm_campaign',a.utm_campaign);put('eingang',new Date().toLocaleString('de-DE'));if(window.fbq){try{window.fbq('trackCustom','Planungsanfrage',{leistung:(f.querySelector('[name=plan_leistung]:checked')||{}).value||''});}catch(x){}}});})();</script>
 <!-- FOOTER -->
 <footer class="footer">
 <div class="footer__inner"><div><div class="footer__brand-logo"><img src="https://cdn.prod.website-files.com/68d59829429a32ae5a0a10c5/6a26c331fe7a17fb79dc994e_signum-logo-footer-weisseschrift.svg" alt="Signum Real Estate" style="height:30px;width:auto;display:block;" /></div><p class="footer__brand-text">Projektentwickler, Bautr&#228;ger und Bestandsinvestor. Substanz aus einer Hand f&#252;r Kapitalanleger, die Werte verstehen.</p>
